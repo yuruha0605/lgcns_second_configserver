@@ -19,8 +19,7 @@ spring:
     name: configserver
 
   rabbitmq:
-    #host: rabbitmq-service
-    host: localhost
+    host: rabbitmq-service
     port: 5672
     username: guest
     password: guest
