@@ -22,7 +22,7 @@ spring:
     config:
       server:
         git:
-          uri: https://github.com/yuruha0605/msa_configs.git
+          uri: https://github.com/yuruha0605/AITale_configs.git
           clone-on-start: true
           default-label: main
     bus:

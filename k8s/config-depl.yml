@@ -23,7 +23,7 @@ spec:
       containers:
         - name: config-container
           # ecr 경로
-          image: 310095858382.dkr.ecr.ap-northeast-2.amazonaws.com/config-server:latest
+          image: 811221506617.dkr.ecr.ap-northeast-2.amazonaws.com/config-server:latest
           ports:
           - containerPort: 8080
           resources:
