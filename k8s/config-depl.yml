@@ -1,3 +1,5 @@
+# 해당 파일은 AWS를 이용할 경우에만 실행이 되므로 docker를 이용할 때는 실행되지 않는다.
+# 다시 말해 수정사항 없이 유지해도 된다.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

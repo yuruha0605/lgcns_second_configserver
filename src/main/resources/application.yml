@@ -7,13 +7,20 @@
 # docker run -d --name rabitmq-container -p 5672:5672 rabbitmq:3-management
 # http://localhost:5672
 
+# ---- Use this when using Docker -----
+
+server:
+  port: 8080
+
+#--------------------------------------
 
 spring:
   application:
     name: configserver
 
   rabbitmq:
-    host: rabbitmq-service
+    #host: rabbitmq-service
+    host: localhost
     port: 5672
     username: guest
     password: guest
@@ -22,7 +29,8 @@ spring:
     config:
       server:
         git:
-          uri: https://github.com/yuruha0605/AITale_configs.git
+          #uri: https://github.com/yuruha0605/AITale_configs.git
+          uri: https://github.com/yuruha0605/AITale_configs_docker.git
           clone-on-start: true
           default-label: main
     bus:
