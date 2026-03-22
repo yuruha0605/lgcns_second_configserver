@@ -1,4 +1,4 @@
-services:
+﻿services:
   rabbitmq-service:
     image: rabbitmq:3-management
     container_name: rabbitmq-service

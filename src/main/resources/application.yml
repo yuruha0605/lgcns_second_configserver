@@ -1,34 +1,18 @@
-# git repo(msa_config.git) 설정 변경이 되었을 때 config Server가 비동기 event 발행(RabbitMQ)
-# Config Server(cloud bus 이벤트 발행자)      : RabbitMQ 설정
-# 각 micro service (cloud bus event 소비자)  : RabbitMQ 설정
-# Message 발행 ( Producer ) -> Routing ( Exchange ) -> Message 저장 ( Queue ) -> Message 소비 ( Consumer )
-# Producer는 직접적으로 Message Queue를 모르므로, Exchange 로만 Message를 보내고 이를 Routing이 저장
-# RabbitMQ - docker 설치
-# docker run -d --name rabitmq-container -p 5672:5672 rabbitmq:3-management
-# http://localhost:5672
-
-# ---- Use this when using Docker -----
-
-server:
+﻿server:
   port: 8080
-
-#--------------------------------------
 
 spring:
   application:
-    name: configserver
-
+    name: config-server
   rabbitmq:
-    host: rabbitmq-service
-    port: 5672
-    username: guest
-    password: guest
-
+    host: ${RABBITMQ_HOST:rabbitmq-service}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
   cloud:
     config:
       server:
         git:
-          #uri: https://github.com/yuruha0605/AITale_configs.git
           uri: https://github.com/yuruha0605/AITale_configs_docker.git
           clone-on-start: true
           default-label: main
@@ -39,4 +23,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: busrefresh, health
+        include: busrefresh,health
